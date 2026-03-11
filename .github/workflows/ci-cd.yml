@@ -117,7 +117,7 @@ jobs:
       - name: Build & push backend image
         uses: docker/build-push-action@v5
         with:
-          context: ./birdmart/backend
+          context: ./backend
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ steps.repo.outputs.name }}/birdmart-backend:latest
@@ -129,7 +129,7 @@ jobs:
       - name: Build & push frontend image
         uses: docker/build-push-action@v5
         with:
-          context: ./birdmart/frontend
+          context: ./frontend
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ steps.repo.outputs.name }}/birdmart-frontend:latest
