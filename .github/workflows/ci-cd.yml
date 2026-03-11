@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: birdmart/backend
+        working-directory: backend
 
     steps:
       - name: Checkout code
@@ -45,11 +45,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-          cache: 'npm'
-          cache-dependency-path: birdmart/backend/package-lock.json
 
       - name: Install dependencies
-        run: npm ci --prefer-offline || npm install
+        run: npm install
 
       - name: Run tests
         run: npm test --if-present
@@ -62,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: birdmart/frontend
+        working-directory: frontend
 
     steps:
       - name: Checkout code
@@ -72,11 +70,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
-          cache: 'npm'
-          cache-dependency-path: birdmart/frontend/package-lock.json
 
       - name: Install dependencies
-        run: npm ci --prefer-offline || npm install
+        run: npm install
 
       - name: Build Angular app (production)
         run: npx ng build --configuration production
